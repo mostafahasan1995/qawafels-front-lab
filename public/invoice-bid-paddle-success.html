@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <title>Qawafel Invoice | فاتورة قوافل</title>
+
+  <!-- Tajawal Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --brand:#0A6E5A;
+      --brand2:#0F8B72;
+      --text:#111827;
+      --muted:#6B7280;
+      --border:#E5E7EB;
+      --bg:#F8FAFC;
+    }
+
+    *{box-sizing:border-box}
+
+    body{
+      margin:0;
+      font-family: 'Tajawal', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    /* Action buttons */
+    .actions{
+      padding:12px;
+      display:flex;
+      justify-content:center;
+      gap:10px;
+      border-bottom:1px solid var(--border);
+      background:#fff;
+    }
+    .btn{
+      padding:10px 16px;
+      border-radius:10px;
+      font-weight:700;
+      border:1px solid var(--border);
+      cursor:pointer;
+      background:white;
+    }
+    .btn.primary{
+      background:linear-gradient(135deg,var(--brand),var(--brand2));
+      color:white;
+      border:none;
+    }
+
+    /* A4 */
+    .page{
+      width:210mm;
+      min-height:297mm;
+      margin:20px auto;
+      background:white;
+      padding:18mm 16mm;
+      border-radius:14px;
+      border:1px solid var(--border);
+    }
+
+    /* Header */
+    .header{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      border-bottom:2px solid var(--border);
+      padding-bottom:14px;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+
+    .logo{
+      width:64px;
+      height:64px;
+      object-fit:contain;
+      border-radius:12px;
+      border:1px solid var(--border);
+      padding:6px;
+    }
+
+    h1{
+      margin:0;
+      font-size:22px;
+    }
+
+    .subtitle{
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    .invoice-meta{
+      text-align:left;
+      direction:ltr;
+      font-size:13px;
+      color:var(--muted);
+    }
+
+    section{
+      margin-top:18px;
+    }
+
+    .card{
+      border:1px solid var(--border);
+      border-radius:14px;
+      padding:12px;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:14px;
+    }
+
+    h3{
+      margin:0 0 10px 0;
+      font-size:14px;
+      color:var(--brand);
+    }
+
+    .kv{
+      display:grid;
+      grid-template-columns:150px 1fr;
+      gap:8px;
+      font-size:13px;
+    }
+
+    .k{color:var(--muted)}
+    .v{font-weight:700}
+
+    table{
+      width:100%;
+      border-collapse:collapse;
+      font-size:13px;
+      margin-top:10px;
+    }
+    th,td{
+      border:1px solid var(--border);
+      padding:10px;
+    }
+    th{
+      background:#F3F4F6;
+      font-weight:800;
+    }
+    .num{
+      text-align:left;
+      direction:ltr;
+      font-weight:700;
+    }
+
+    .totals{
+      width:320px;
+      margin-top:12px;
+      margin-right:auto;
+      border:1px solid var(--border);
+      border-radius:14px;
+      padding:12px;
+      font-size:13px;
+    }
+
+    .totals div{
+      display:flex;
+      justify-content:space-between;
+      margin:6px 0;
+    }
+
+    .grand{
+      border-top:1px dashed var(--border);
+      padding-top:10px;
+      font-weight:800;
+      font-size:15px;
+    }
+
+    .conditions{
+      margin-top:20px;
+      background:rgba(10,110,90,.05);
+      border:1px solid rgba(10,110,90,.3);
+      border-radius:14px;
+      padding:12px;
+      font-size:13px;
+    }
+
+    .conditions ul{
+      margin:0;
+      padding-right:18px;
+      line-height:1.7;
+    }
+
+    .success-badge{
+      background:linear-gradient(135deg,#10B981,#059669);
+      color:white;
+      padding:6px 12px;
+      border-radius:8px;
+      font-size:12px;
+      font-weight:700;
+      display:inline-block;
+      margin-top:4px;
+    }
+
+    /* Footer */
+    .footer{
+      margin-top:40px;
+      border-top:2px solid var(--border);
+      padding-top:14px;
+      text-align:center;
+      font-size:13px;
+      color:var(--muted);
+    }
+
+    @media print{
+      body{background:white}
+      .actions{display:none}
+      .page{
+        margin:0;
+        border:none;
+        border-radius:0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="actions">
+  <button class="btn primary" onclick="window.print()">🖨️ Print / طباعة</button>
+</div>
+
+<main class="page">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="brand">
+      <img src="ataya-logo.png" class="logo" alt="Qawafel Logo">
+      <div>
+        <h1>Qawafel | قوافل</h1>
+        <div class="subtitle">Invoice – فاتورة شراء مضرب (مزاد مُرسى)</div>
+        <div class="success-badge">✓ Auction Awarded | المزاد مُرسى</div>
+      </div>
+    </div>
+
+    <div class="invoice-meta">
+      <div><b>Invoice No:</b> INV-000146</div>
+      <div><b>Date:</b> 20-01-2026</div>
+      <div><b>Auction ID:</b> AUC-2026-0145</div>
+    </div>
+  </div>
+
+  <!-- Company & Client -->
+  <section class="grid">
+    <div class="card">
+      <h3>Company Information | معلومات الشركة</h3>
+      <div class="kv">
+        <div class="k">Company Name</div><div class="v">شركة جينات الحيوان</div>
+        <div class="k">CR Number</div><div class="v">123456789</div>
+        <div class="k">VAT Number</div><div class="v">987654321</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Client Information | معلومات العميل</h3>
+      <div class="kv">
+        <div class="k">Name</div><div class="v">محمد المطيري</div>
+        <div class="k">Mobile</div><div class="v">05XXXXXXXX</div>
+        <div class="k">Address</div><div class="v">Saudi Arabia - المملكة العربية السعودية</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Auction Details -->
+  <section>
+    <h3>Auction Details | تفاصيل المزاد</h3>
+    <div class="card">
+      <div class="kv">
+        <div class="k">Auction Title</div><div class="v">مزاد الابل العربية الأصيلة</div>
+        <div class="k">Animal Type</div><div class="v">حصان عربي أصيل</div>
+        <div class="k">Winning Bid</div><div class="v">45,000 SAR</div>
+        <div class="k">Bid Paddle</div><div class="v">Regular Paddle | مضرب عادي</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Payment -->
+  <section>
+    <h3>Payment Details | تفاصيل الدفع</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Description | الوصف</th>
+          <th>Qty</th>
+          <th>Price</th>
+          <th>Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            Bid Paddle Fee<br>
+            رسوم المضرب<br>
+            <b>Type:</b> Regular Paddle | مضرب عادي
+          </td>
+          <td class="num">1</td>
+          <td class="num">1,500 SAR</td>
+          <td class="num">1,500 SAR</td>
+        </tr>
+        <tr>
+          <td>
+            Auction Winning Amount<br>
+            قيمة المزاد الرابحة<br>
+            <b>Auction ID:</b> AUC-2026-0145
+          </td>
+          <td class="num">1</td>
+          <td class="num">45,000 SAR</td>
+          <td class="num">45,000 SAR</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="totals">
+      <div><span>Subtotal</span><span class="num">46,500 SAR</span></div>
+      <div><span>VAT (15%)</span><span class="num">6,975 SAR</span></div>
+      <div class="grand"><span>Total</span><span class="num">53,475 SAR</span></div>
+    </div>
+  </section>
+
+  <!-- Payment Status -->
+  <section>
+    <h3>Payment Status | حالة الدفع</h3>
+    <div class="card">
+      <div class="kv">
+        <div class="k">Bid Paddle</div><div class="v" style="color: #10B981;">✓ Deducted from wallet | مخصوم من المحفظة</div>
+        <div class="k">Auction Amount</div><div class="v" style="color: #F59E0B;">⏳ Pending Payment | في انتظار الدفع</div>
+        <div class="k">Due Amount</div><div class="v" style="color: #EF4444;">45,000 SAR</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Conditions -->
+  <section class="conditions">
+    <h3>Payment Terms | شروط الدفع</h3>
+    <ul>
+      <li>تم خصم قيمة المضرب من رصيد المحفظة بنجاح.</li>
+      <li>The bid paddle amount has been successfully deducted from wallet balance.</li>
+      <li>يجب سداد المبلغ المتبقي خلال 3 أيام عمل من تاريخ إرساء المزاد.</li>
+      <li>Remaining amount must be paid within 3 business days from auction award date.</li>
+      <li>في حالة عدم السداد، سيتم تطبيق غرامة تأخير وفقاً لشروط المنصة.</li>
+      <li>Late payment penalties will apply according to platform terms if not paid on time.</li>
+    </ul>
+  </section>
+
+  <!-- Inquiry Footer -->
+  <footer class="footer">
+    <b>For Inquiries | للاستفسار</b><br>
+    Qawafel – قوافل<br>
+    Website: qawafel.sa | Email: info@qawafel.sa<br>
+    Phone: +966 50 123 4567
+  </footer>
+
+</main>
+
+</body>
+</html>
